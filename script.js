@@ -1,196 +1,61 @@
-(function () {
+(function(){
   "use strict";
+  const C=window.RTT_CONTENT||{}, $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const byDate=a=>[...(a||[])].sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+  const fmt=v=>v?new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z')):'Date not published';
+  const ext='target="_blank" rel="noopener noreferrer"';
 
-  const content = window.RTT_CONTENT;
-  const initialLimits = { stories: 6, videos: 6, instagram: 10, projects: 10 };
-  const expanded = new Set();
+  /* the table, seen from above: five seats taken, one open */
+  function table(el,o){
+    const cx=280, cy=270, R=150, D=212, ink=o.dark?'#faf8f3':'#0f2a33', top=o.dark?'#16353f':'#ffffff';
+    const seats=[{a:0,r:40,c:'var(--orange)'},{a:60,r:30,c:'var(--green)'},{a:120,r:37,c:'var(--blue)'},{a:180,r:40,open:true},{a:240,r:40,c:'var(--green)'},{a:300,r:32,c:'var(--blue)'}];
+    const seat=s=>{ const g=`transform="rotate(${s.a} ${cx} ${cy}) translate(${cx} ${cy-D})"`;
+      return s.open
+        ? `<g ${g}><circle r="${s.r}" fill="none" stroke="var(--orange)" stroke-width="3.5" stroke-dasharray="7 8" stroke-linecap="round"/></g>`
+        : `<g ${g} fill="${s.c}"><circle r="${s.r}"/><path d="M${-s.r*.45},${s.r*.8} Q${-s.r*.05},${s.r*1.75} ${s.r*.22},${s.r*1.8} Q${s.r*.3},${s.r*1.35} ${s.r*.62},${s.r*.7} Z"/></g>`; };
+    const ring=(id,r,txt,cls,size)=>`<g class="spin ${cls}"><path id="${id}" d="M${cx},${cy-r} a${r},${r} 0 1 1 -0.01,0" fill="none"/><text font-family="Figtree,sans-serif" font-weight="700" font-size="${size}" letter-spacing="1.2" fill="${ink}"><textPath href="#${id}" textLength="${(2*Math.PI*r-6).toFixed(0)}" lengthAdjust="spacing">${txt}</textPath></text></g>`;
+    const text=o.text?ring(o.id+'a',118,'ARE YOU SOLVING THE RIGHT PROBLEM? ✳ HOW DO YOU KNOW YOU’RE ON THE RIGHT PATH? ✳ ','',13.5)
+      +ring(o.id+'b',88,'VISION AND TRUST IN ENTREPRENEURSHIP ✳ VALUE IN ORGANISATIONS ✳ ','rev',12):'';
+    const center=o.text?`<clipPath id="${o.id}c"><circle cx="${cx}" cy="${cy}" r="52"/></clipPath><image href="assets/rtt-jogja-logo.jpg" x="${cx-60}" y="${cy-60}" width="120" height="120" clip-path="url(#${o.id}c)"/>`:'';
+    el.innerHTML=`<svg viewBox="0 0 560 570" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="${top}" stroke="${ink}" stroke-width="3"/>
+      ${text}${center}${seats.map(seat).join('')}
+      <text x="${cx}" y="${cy+D+72}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${o.dark?22:17}" fill="${o.dark?'var(--orange)':ink}">${o.dark?'yours':'↑ your seat'}</text>
+    </svg>`;
+  }
+  table($('heroTable'),{id:'ht',text:true});
+  table($('joinTable'),{id:'jt',dark:true});
 
-  function formatDate(value) {
-    if (!value) return "Date not published";
-    return new Intl.DateTimeFormat("en", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC"
-    }).format(new Date(`${value}T00:00:00Z`));
+  const row=i=>`<a class="row" href="${esc(i.url)}" ${ext}><time datetime="${esc(i.date||'')}">${fmt(i.date)}</time><span class="t">${esc(i.title)}<small>${esc(i.source)}</small></span><span class="ar" aria-hidden="true">↗</span></a>`;
+  function toggle(btn,box,rows,first,noun){
+    let open=false;
+    const draw=()=>{ box.innerHTML=rows.slice(0,open?rows.length:first).map(row).join(''); box.hidden=!box.innerHTML;
+      btn.textContent=open?`Show fewer ${noun}`:`Show all ${rows.length+(btn.dataset.extra|0)} ${noun}`;
+      btn.setAttribute('aria-expanded',String(open));
+      btn.hidden=rows.length<=first; };
+    btn.onclick=()=>{open=!open;draw();}; draw();
   }
 
-  function sourceClass(source) {
-    return `source-${source.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "")}`;
-  }
+  const videos=byDate(C.videos);
+  if(videos.length){ const f=videos[0];
+    $('feature').innerHTML=`<a class="feature" href="${esc(f.url)}" ${ext}><div class="thumb">${f.image?`<img src="${esc(f.image)}" alt="">`:''}<span class="play" aria-hidden="true">▶</span></div>
+      <div class="meta"><span class="tag">Latest</span><span>${fmt(f.date)}</span><span>${esc(f.source)}</span></div><h3>${esc(f.title)}</h3></a>`;
+    $('videoMore').dataset.extra=1; toggle($('videoMore'),$('videoRows'),videos.slice(1),6,'videos'); }
 
-  function makeCard(item, index) {
-    const article = document.createElement("article");
-    article.className = `archive-card reveal ${sourceClass(item.source)}`;
-    article.style.transitionDelay = `${Math.min(index % 6, 5) * 55}ms`;
+  $('tiles').innerHTML=byDate(C.instagram).slice(0,4).map(i=>`<a class="tile" href="${esc(i.url)}" ${ext}><time datetime="${esc(i.date||'')}">${fmt(i.date)}</time><strong>${esc(i.title)}</strong></a>`).join('');
 
-    const media = document.createElement("div");
-    media.className = "card-media";
+  const stories=byDate(C.stories);
+  $('cards').innerHTML=stories.slice(0,3).map(i=>`<a class="card" href="${esc(i.url)}" ${ext}><div class="thumb">${i.image?`<img src="${esc(i.image)}" alt="" loading="lazy">`:''}</div><time datetime="${esc(i.date||'')}">${fmt(i.date)} · ${esc(i.source)}</time><h3>${esc(i.title)}</h3>${i.description?`<p>${esc(i.description)}</p>`:''}</a>`).join('');
+  $('storyMore').dataset.extra=3; toggle($('storyMore'),$('storyRows'),stories.slice(3),0,'stories');
 
-    if (item.image) {
-      const image = document.createElement("img");
-      image.src = item.image;
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.addEventListener("error", function () {
-        media.replaceChildren(makePlaceholder(item));
-      }, { once: true });
-      media.append(image);
-    } else {
-      media.append(makePlaceholder(item));
-    }
+  $('projectCards').innerHTML=byDate(C.projects).map(i=>`<a class="proj" href="${esc(i.url)}" ${ext}><div class="ph">${esc(i.placeholder||i.source).replace(/\n/g,'<br>')}</div><div><time datetime="${esc(i.date||'')}">${fmt(i.date)} · ${esc(i.source)}</time><h3>${esc(i.title)}</h3>${i.description?`<p>${esc(i.description)}</p>`:''}</div></a>`).join('');
 
-    const body = document.createElement("div");
-    body.className = "card-body";
-
-    const meta = document.createElement("div");
-    meta.className = "card-meta";
-
-    const source = document.createElement("span");
-    source.className = "card-source";
-    source.textContent = item.source;
-
-    const date = document.createElement("time");
-    date.dateTime = item.date || "";
-    date.textContent = formatDate(item.date);
-    meta.append(source, date);
-
-    const heading = document.createElement("h3");
-    const link = document.createElement("a");
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = item.title;
-    link.setAttribute("aria-label", `${item.title} — open on ${item.source}`);
-    heading.append(link);
-
-    body.append(meta, heading);
-
-    if (item.description) {
-      const description = document.createElement("p");
-      description.className = "card-description";
-      description.textContent = item.description;
-      body.append(description);
-    }
-
-    const footer = document.createElement("div");
-    footer.className = "card-footer";
-    const footerText = document.createElement("span");
-    footerText.textContent = "View original";
-    const arrow = document.createElement("span");
-    arrow.className = "card-arrow";
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
-    footer.append(footerText, arrow);
-    body.append(footer);
-
-    article.append(media, body);
-    return article;
-  }
-
-  function makePlaceholder(item) {
-    const placeholder = document.createElement("div");
-    placeholder.className = "card-placeholder";
-    const lines = (item.placeholder || item.source).split("\n");
-    lines.forEach(function (line, index) {
-      placeholder.append(document.createTextNode(line));
-      if (index < lines.length - 1) placeholder.append(document.createElement("br"));
-    });
-    return placeholder;
-  }
-
-  function renderSection(key) {
-    const grid = document.querySelector(`[data-grid="${key}"]`);
-    if (!grid || !content[key]) return;
-
-    const sorted = [...content[key]].sort(function (a, b) {
-      return (b.date || "").localeCompare(a.date || "");
-    });
-    const limit = expanded.has(key) ? sorted.length : initialLimits[key];
-    grid.replaceChildren(...sorted.slice(0, limit).map(makeCard));
-
-    const moreContainer = document.querySelector(`[data-more-container="${key}"]`);
-    if (moreContainer) {
-      moreContainer.replaceChildren();
-      if (sorted.length > initialLimits[key]) {
-        const button = document.createElement("button");
-        button.className = "more-button";
-        button.type = "button";
-        button.textContent = expanded.has(key) ? `Show fewer ${key}` : `Show all ${sorted.length} ${key}`;
-        button.addEventListener("click", function () {
-          if (expanded.has(key)) expanded.delete(key);
-          else expanded.add(key);
-          renderSection(key);
-          observeReveals();
-        });
-        moreContainer.append(button);
-      }
-    }
-  }
-
-  let revealObserver;
-  function observeReveals() {
-    const elements = document.querySelectorAll(".reveal:not(.is-visible)");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      elements.forEach(function (element) { element.classList.add("is-visible"); });
-      return;
-    }
-
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-    }
-
-    elements.forEach(function (element) { revealObserver.observe(element); });
-  }
-
-  function setCounts() {
-    Object.keys(content).forEach(function (key) {
-      const counter = document.querySelector(`[data-count="${key}"]`);
-      if (counter) counter.textContent = content[key].length;
-    });
-
-    const total = Object.values(content).reduce(function (sum, items) { return sum + items.length; }, 0);
-    const totalCounter = document.querySelector("[data-total-count]");
-    if (totalCounter) totalCounter.textContent = total;
-  }
-
-  function setupNavigation() {
-    const header = document.querySelector("[data-header]");
-    const toggle = document.querySelector("[data-menu-toggle]");
-    const navigation = document.querySelector("[data-navigation]");
-
-    function updateHeader() {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
-    }
-
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    updateHeader();
-
-    toggle.addEventListener("click", function () {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      navigation.classList.toggle("is-open", !open);
-    });
-
-    navigation.addEventListener("click", function (event) {
-      if (event.target.closest("a")) {
-        toggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
-  }
-
-  Object.keys(content).forEach(renderSection);
-  setCounts();
-  setupNavigation();
-  observeReveals();
-  document.querySelector("[data-year]").textContent = new Date().getFullYear();
-}());
+  $('year').textContent=new Date().getFullYear();
+  /* phone: the bottom bar appears once the hero buttons have scrolled away, and hides again at the join section */
+  if('IntersectionObserver' in window){ const seen=new Set(), dock=$('dock');
+    const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); dock.classList.toggle('away',seen.size>0); });
+    io.observe(document.querySelector('.hero .cta')); io.observe($('join')); } else $('dock').classList.remove('away');
+  const q=new URLSearchParams(location.search);
+  if(q.get('open')){ $('videoMore').click(); $('storyMore').click(); }
+})();
