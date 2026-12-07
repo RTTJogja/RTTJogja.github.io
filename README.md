@@ -15,9 +15,10 @@ This README is the canonical project definition. Update it whenever the product 
 
 RTT Jogja, or Round Table Talk Jogja, is a Yogyakarta community program that brings academia and industry together in an informal setting. It creates conversations, relationships, and practical opportunities around entrepreneurship, innovation, technology, hospitality, property management, education, and personal growth.
 
-The concise mission published by the RTT Jogja channels is:
+RTT Jogja's vision and mission:
 
-> Create more entrepreneurs in Jogja.
+> **Vision:** Create More Entrepreneurs.
+> **Mission:** We solve real problems, inside our community and with our partners.
 
 The broader program description emphasizes intellectual conversations with future leaders, university collaboration, and turning dialogue into development and opportunity.
 
@@ -54,16 +55,16 @@ Original Indonesian titles may remain unchanged when they are the published titl
 6. **Public Projects** - all public RTT Jogja GitHub repositories and presentations, newest first.
 7. **Themes** - entrepreneurship, innovation, technology and AI, leadership and organizations, education, hospitality, property management, and personal growth.
 8. **Channels** - direct links to the official Instagram, YouTube, Bukit Vista archive, and GitHub organization.
-9. **Follow or Join** - clear calls to follow RTT Jogja's channels, send an Instagram DM, or email `rttjogja@gmail.com` to contact the team or ask to join an RTT session.
+9. **Follow or Join** - clear calls to follow RTT Jogja's channels, or send an Instagram DM to save a seat, bring a problem, or collaborate.
 
 ## Calls to Action
 
 The website has two primary visitor actions:
 
 1. **Follow RTT Jogja** through [Instagram](https://www.instagram.com/rttjogja) and [YouTube](https://www.youtube.com/@rttjogja).
-2. **Contact or join RTT** by sending an Instagram DM or emailing [rttjogja@gmail.com](mailto:rttjogja@gmail.com).
+2. **Contact or join RTT** by sending an Instagram DM (`https://ig.me/m/rttjogja`).
 
-The site does not need a registration system for the first release. Requests to join an RTT session are handled personally by the team through DM or email.
+The site does not need a registration system for the first release. Every request from the website (joining a session, bringing a problem, collaborating, contact) links to an Instagram DM at `https://ig.me/m/rttjogja`. The site has no forms, sign-up links, or email links of its own.
 
 ## Content Model
 
@@ -224,7 +225,7 @@ This workflow deliberately separates **content discovery** from **site deploymen
 - Copying full Instagram, YouTube, or Bukit Vista content into this repository.
 - Embedded video players or on-site video playback.
 - Automatic live synchronization with social platforms.
-- Event registration, newsletters, or application forms; joining is handled through DM or email.
+- Event registration, newsletters, or application forms; joining is handled through Instagram DM.
 - A custom domain beyond `rttjogja.github.io`.
 
 ## Success Criteria
@@ -235,7 +236,7 @@ This workflow deliberately separates **content discovery** from **site deploymen
 - Visitors see the newest published work first in every archive section and can continue into older work.
 - Archive cards remain readable and useful with or without an image.
 - Every video entry links to its original YouTube page without embedding a player.
-- Visitors can easily follow the official channels, send an Instagram DM, or email the team.
+- Visitors can easily follow the official channels, or send an Instagram DM.
 - A visitor who wants to join RTT understands that they should ask through DM or `rttjogja@gmail.com`.
 - The site works well on mobile and desktop.
 - Updating an archive record and pushing it to `main` publishes the change without a manual deployment step.
@@ -253,5 +254,5 @@ This workflow deliberately separates **content discovery** from **site deploymen
 - **Canonical source** - the original public URL that substantiates an archive entry.
 - **Published record** - the title, date, description, and media presented by a canonical source, preserved without trying to reconcile it with other sources.
 - **Content discovery** - researching source channels and translating verified public material into archive records.
-- **Join request** - a message sent through Instagram DM or email by someone who wants to participate in an RTT session.
+- **Join request** - a message sent through Instagram DM by someone who wants to participate in an RTT session.
 - **Deployment** - building and publishing the committed repository state to GitHub Pages.
