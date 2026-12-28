@@ -37,21 +37,40 @@
     btn.onclick=()=>{open=!open;draw();}; draw();
   }
 
+  const nt=C.nextTable;
+  if(nt){
+    if(nt.when&&$('tWhen')) $('tWhen').textContent=nt.when;
+    if(nt.whenNote&&$('tWhenNote')) $('tWhenNote').textContent=nt.whenNote;
+    if(nt.where&&$('tWhere')) $('tWhere').textContent=nt.where;
+    if(nt.whereNote&&$('tWhereNote')) $('tWhereNote').textContent=nt.whereNote;
+    if(nt.how&&$('tHow')) $('tHow').textContent=nt.how;
+    if(nt.howNote&&$('tHowNote')) $('tHowNote').textContent=nt.howNote;
+    if(nt.dock&&$('dockText')) $('dockText').textContent=nt.dock;
+  }
+
   const videos=byDate(C.videos);
   if(videos.length){ const f=videos[0];
     $('feature').innerHTML=`<a class="feature" href="${esc(f.url)}" ${ext}><div class="thumb">${f.image?`<img src="${esc(f.image)}" alt="">`:''}<span class="play" aria-hidden="true">▶</span></div>
       <div class="meta"><span class="tag">Latest</span><span>${fmt(f.date)}</span><span>${esc(f.source)}</span></div><h3>${esc(f.title)}</h3></a>`;
     $('videoMore').dataset.extra=1; toggle($('videoMore'),$('videoRows'),videos.slice(1),6,'videos'); }
 
-  $('tiles').innerHTML=byDate(C.instagram).slice(0,4).map(i=>`<a class="tile" href="${esc(i.url)}" ${ext}><time datetime="${esc(i.date||'')}">${fmt(i.date)}</time><strong>${esc(i.title)}</strong></a>`).join('');
+  const ig=byDate(C.instagram);
+  const drawIg=(all)=>{
+    $('tiles').innerHTML=ig.slice(0,all?ig.length:4).map(i=>`<a class="tile" href="${esc(i.url)}" ${ext}><time datetime="${esc(i.date||'')}">${fmt(i.date)}</time><strong>${esc(i.title)}</strong></a>`).join('');
+    const btn=$('igMore');
+    if(btn){ btn.hidden=ig.length<=4; btn.textContent=all?'Show fewer Instagram posts':`Show all ${ig.length} Instagram posts`; btn.setAttribute('aria-expanded',String(all)); }
+  };
+  let igOpen=false; if($('igMore')) $('igMore').onclick=()=>{ igOpen=!igOpen; drawIg(igOpen); }; drawIg(false);
 
   const stories=byDate(C.stories);
   $('cards').innerHTML=stories.slice(0,3).map(i=>`<a class="card" href="${esc(i.url)}" ${ext}><div class="thumb">${i.image?`<img src="${esc(i.image)}" alt="" loading="lazy">`:''}</div><time datetime="${esc(i.date||'')}">${fmt(i.date)} · ${esc(i.source)}</time><h3>${esc(i.title)}</h3>${i.description?`<p>${esc(i.description)}</p>`:''}</a>`).join('');
   $('storyMore').dataset.extra=3; toggle($('storyMore'),$('storyRows'),stories.slice(3),0,'stories');
 
-  $('projectCards').innerHTML=byDate(C.projects).map(i=>`<a class="proj" href="${esc(i.url)}" ${ext}><div class="ph">${esc(i.placeholder||i.source).replace(/\n/g,'<br>')}</div><div><time datetime="${esc(i.date||'')}">${fmt(i.date)} · ${esc(i.source)}</time><h3>${esc(i.title)}</h3>${i.description?`<p>${esc(i.description)}</p>`:''}</div></a>`).join('');
+  const stCls=s=>({live:'st-live',building:'st-build',shipped:'st-ship'}[(s||'').toLowerCase()]||'st-ship');
+  $('projectCards').innerHTML=byDate(C.projects).map(i=>`<a class="proj" href="${esc(i.url)}" ${ext}><div class="ph">${esc(i.placeholder||i.source).replace(/\n/g,'<br>')}</div><div><div class="p-meta">${i.status?`<span class="st ${stCls(i.status)}">${esc(i.status)}</span>`:''}<time datetime="${esc(i.date||'')}">${fmt(i.date)} · ${esc(i.source)}</time></div><h3>${esc(i.title)}</h3>${i.description?`<p>${esc(i.description)}</p>`:''}</div></a>`).join('');
 
   $('year').textContent=new Date().getFullYear();
+  if(C.meta&&C.meta.updatedAt&&$('synced')) $('synced').textContent=` · Synced ${fmt(C.meta.updatedAt)}`;
   /* phone: the bottom bar appears once the hero buttons have scrolled away, and hides again at the join section */
   if('IntersectionObserver' in window){ const seen=new Set(), dock=$('dock');
     const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); dock.classList.toggle('away',seen.size>0); });
