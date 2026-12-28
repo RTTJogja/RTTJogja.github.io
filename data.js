@@ -2,7 +2,7 @@
 // Do not edit by hand; update site/public-works.json and re-run sync-website.py.
 window.RTT_CONTENT = {
   "meta": {
-    "updatedAt": "2026-12-28",
+    "updatedAt": "2026-12-29",
     "source": "RTTJogja Wiki"
   },
   "nextTable": {
@@ -64,6 +64,14 @@ window.RTT_CONTENT = {
     }
   ],
   "instagram": [
+    {
+      "title": "Steal the hooks: Felisha Amara’s Top 1% TikTok Ads playbook",
+      "date": "2026-12-28",
+      "source": "Instagram",
+      "description": "4-step founder marketing playbook on spotting proven hooks, adapting them fast, and scaling what converts.",
+      "url": "https://www.instagram.com/reel/DhfNUd8P-T6/",
+      "placeholder": "RTT\nON IG"
+    },
     {
       "title": "What he took home from RTT: Fadhel’s UGM campus venture",
       "date": "2026-12-26",
