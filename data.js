@@ -2,7 +2,7 @@
 // Do not edit by hand; update site/public-works.json and re-run sync-website.py.
 window.RTT_CONTENT = {
   "meta": {
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "source": "RTTJogja Wiki"
   },
   "nextTable": {
@@ -64,6 +64,30 @@ window.RTT_CONTENT = {
     }
   ],
   "instagram": [
+    {
+      "title": "Build in Public Ep. 01: pitching TRAJU to a university Dean",
+      "date": "2026-12-29",
+      "source": "Instagram",
+      "description": "Alif takes TRAJU (461M+ indexed works, UGM & ITB dashboards, real account sign-in) straight to campus leadership for live feedback.",
+      "url": "https://www.instagram.com/reel/DhhoV1NP0Qs/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Arfi (Fisika UGM) on finding real patterns at Friday RTT",
+      "date": "2026-12-29",
+      "source": "Instagram",
+      "description": "Attendee reflection from Friday RTT Jogja alongside active community builds TRAJU and SANS — DM 'IKUT' to book a Friday seat.",
+      "url": "https://www.instagram.com/reel/DhhWTnYPwqp/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "From negative finances to Rp80M/month: Tania Nugraheni on sustainable impact",
+      "date": "2026-12-29",
+      "source": "Instagram",
+      "description": "Founder of Jogjamu and Waturanda Trip explains why measurable economic value makes community tourism last.",
+      "url": "https://www.instagram.com/reel/Dhg_K6pvAeJ/",
+      "placeholder": "RTT\nON IG"
+    },
     {
       "title": "Steal the hooks: Felisha Amara’s Top 1% TikTok Ads playbook",
       "date": "2026-12-28",
