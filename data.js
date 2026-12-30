@@ -2,7 +2,7 @@
 // Do not edit by hand; update site/public-works.json and re-run sync-website.py.
 window.RTT_CONTENT = {
   "meta": {
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2026-12-31",
     "source": "RTTJogja Wiki"
   },
   "nextTable": {
@@ -30,9 +30,9 @@ window.RTT_CONTENT = {
     {
       "title": "SANS — Soccer Analyzing System",
       "status": "Building",
-      "date": "2026-12-24",
+      "date": "2026-12-30",
       "source": "Hardware & Web · GitHub",
-      "description": "Portable ESP32 sports-science sensor device and live performance analytics dashboard built for Indonesian athletes and coaches.",
+      "description": "Portable ESP32 sports-science sensor device and live performance analytics dashboard built in Jogja — now cased and entering field sample-data testing.",
       "url": "https://github.com/maswiet/sans",
       "placeholder": "SANS\nSPORTS"
     },
@@ -65,6 +65,30 @@ window.RTT_CONTENT = {
     }
   ],
   "instagram": [
+    {
+      "title": "3 months building, 0 paying users — why founders talk to users first",
+      "date": "2026-12-30",
+      "source": "Instagram",
+      "description": "Animated builder dialogue on cutting 46 unused features to solve one real 5-minute customer problem.",
+      "url": "https://www.instagram.com/reel/DhkoqM-vbIm/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Build in Public: SANS portable ESP32 sports-science prototype",
+      "date": "2026-12-30",
+      "source": "Instagram",
+      "description": "Sulthon shares burning out an ESP32 chip, salvaging hardware, and assembling a portable soccer-analytics prototype in Jogja.",
+      "url": "https://www.instagram.com/reel/DhkofOzPyB5/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Laura on genuinely solving problems at Friday RTT Jogja",
+      "date": "2026-12-30",
+      "source": "Instagram",
+      "description": "Candid Friday RTT reflection alongside active community builds TRAJU and SANS — DM 'IKUT' to book a Friday seat.",
+      "url": "https://www.instagram.com/reel/DhkoNfLP5to/",
+      "placeholder": "RTT\nON IG"
+    },
     {
       "title": "Build in Public Ep. 01: pitching TRAJU to a university Dean",
       "date": "2026-12-29",
