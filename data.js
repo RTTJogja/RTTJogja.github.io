@@ -7,14 +7,15 @@ window.RTT_CONTENT = {
   },
   "nextTable": {
     "date": "2027-01-01",
-    "status": "tbd",
+    "status": "changed",
     "when": "Fri, 1 Jan · 18.00 WIB",
-    "whenNote": "New Year special — DM to confirm",
-    "where": "Venue TBD (Jan 1)",
-    "whereNote": "D’Kantin closed · usually D’Kantin Sendowo",
+    "whenNote": "New Year special",
+    "where": "Sandava | Coffee and Space",
+    "whereNote": "Sendowo · D’Kantin closed on Jan 1",
+    "mapsUrl": "https://maps.app.goo.gl/bBaTb6YAYDKAxTbv7",
     "how": "DM us on Instagram",
     "howNote": "We reply to confirm your seat",
-    "dock": "Fri 1 Jan · Venue TBD"
+    "dock": "Fri 1 Jan · Sandava (18.00 WIB)"
   },
   "projects": [
     {
