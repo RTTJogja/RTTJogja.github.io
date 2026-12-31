@@ -2,7 +2,7 @@
 // Do not edit by hand; update site/public-works.json and re-run sync-website.py.
 window.RTT_CONTENT = {
   "meta": {
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-01",
     "source": "RTTJogja Wiki"
   },
   "nextTable": {
@@ -21,18 +21,18 @@ window.RTT_CONTENT = {
     {
       "title": "TRAJU",
       "status": "Live",
-      "date": "2026-12-27",
+      "date": "2026-12-31",
       "source": "Research Index · Web",
-      "description": "Indonesian research-intelligence and publication index built at RTT Jogja: 461M+ searchable works, detailed dashboards across 43 universities, and a 3,783 higher-education institution directory.",
+      "description": "Indonesian research-intelligence and publication index built at RTT Jogja: 461M+ searchable works, detailed dashboards across 43 universities, 3,783 institution profiles, and an active campus validation roadmap.",
       "url": "https://crawler.archiv.technology",
       "placeholder": "TRAJU\n461M+"
     },
     {
       "title": "SANS — Soccer Analyzing System",
       "status": "Building",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "source": "Hardware & Web · GitHub",
-      "description": "Portable ESP32 sports-science sensor device and live performance analytics dashboard built in Jogja — now cased and entering field sample-data testing.",
+      "description": "Portable ESP32 sports-science sensor device and live performance analytics dashboard built in Jogja — completed its first outdoor field self-tests with GPS, speed, and heatmap data on the dashboard.",
       "url": "https://github.com/maswiet/sans",
       "placeholder": "SANS\nSPORTS"
     },
@@ -65,6 +65,46 @@ window.RTT_CONTENT = {
     }
   ],
   "instagram": [
+    {
+      "title": "TRAJU Part 3: Three campus meetings, one Dean’s door",
+      "date": "2026-12-31",
+      "source": "Instagram",
+      "description": "Alif takes TRAJU on campus to meet department and IT heads before waiting outside the faculty Dean’s office.",
+      "url": "https://www.instagram.com/reel/Dhml8zOvqqV/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "TRAJU Part 2: Called a failure, rebuilt as TRAJU",
+      "date": "2026-12-31",
+      "source": "Instagram",
+      "description": "How an 11 PM pivot turned a 430M-paper research crawler into Galen and then TRAJU — named after Bangsal Trajumas.",
+      "url": "https://www.instagram.com/reel/Dhmlb1WvZHe/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "TRAJU Part 1: From zero to 430 million papers",
+      "date": "2026-12-31",
+      "source": "Instagram",
+      "description": "The origin of TRAJU: rebuilding a stalled 21M-record server during final exams to index 430M+ research works.",
+      "url": "https://www.instagram.com/reel/DhmlBW5P4RD/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Almost dead, saved by cereal — Airbnb & Do Things That Don’t Scale",
+      "date": "2026-12-31",
+      "source": "Instagram",
+      "description": "Why Airbnb survived 15 rejections not by building more features, but by going door-to-door to meet hosts in New York.",
+      "url": "https://www.instagram.com/reel/DhmcCzMvkZ7/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Andra’s 10/10 Friday RTT reflection: acknowledge failures first",
+      "date": "2026-12-31",
+      "source": "Instagram",
+      "description": "Computer Science attendee Andra shares why honest reflection starts growth, alongside live RTT builds TRAJU and SANS.",
+      "url": "https://www.instagram.com/reel/DhmbY1IvQPA/",
+      "placeholder": "RTT\nON IG"
+    },
     {
       "title": "3 months building, 0 paying users — why founders talk to users first",
       "date": "2026-12-30",
