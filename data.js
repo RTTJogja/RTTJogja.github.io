@@ -2,20 +2,20 @@
 // Do not edit by hand; update site/public-works.json and re-run sync-website.py.
 window.RTT_CONTENT = {
   "meta": {
-    "updatedAt": "2027-01-01",
+    "updatedAt": "2027-01-02",
     "source": "RTTJogja Wiki"
   },
   "nextTable": {
-    "date": "2027-01-01",
-    "status": "changed",
-    "when": "Fri, 1 Jan · 18.00 WIB",
-    "whenNote": "New Year special",
-    "where": "Sandava | Coffee and Space",
-    "whereNote": "Sendowo · D’Kantin closed on Jan 1",
-    "mapsUrl": "https://maps.app.goo.gl/bBaTb6YAYDKAxTbv7",
+    "date": "2027-01-08",
+    "status": "normal",
+    "when": "Fri, 8 Jan · 18.00 WIB",
+    "whenNote": "Every Friday",
+    "where": "D’Kantin Sendowo",
+    "whereNote": "Sendowo, Yogyakarta",
+    "mapsUrl": "https://share.google/WGyuBep0MoPMVCG0N",
     "how": "DM us on Instagram",
     "howNote": "We reply to confirm your seat",
-    "dock": "Fri 1 Jan · Sandava (18.00 WIB)"
+    "dock": "Fri 8 Jan · D’Kantin (18.00 WIB)"
   },
   "projects": [
     {
@@ -65,6 +65,30 @@ window.RTT_CONTENT = {
     }
   ],
   "instagram": [
+    {
+      "title": "Daffa (Fisika UGM) on finding a real builder table at Friday RTT (9/10)",
+      "date": "2027-01-01",
+      "source": "Instagram",
+      "description": "Why Friday RTT is a builder table instead of a one-way seminar — backed by TRAJU campus meetings and SANS field testing.",
+      "url": "https://www.instagram.com/reel/DhpiRauPFg8/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "SANS Part 2: From a burned ESP32 chip to first soccer-field test",
+      "date": "2027-01-01",
+      "source": "Instagram",
+      "description": "Sulthon takes the portable SANS soccer sensor vest onto the grass: 8-satellite GPS lock, 161 m run heatmap, and real field bug discovery.",
+      "url": "https://www.instagram.com/reel/DhpiI8zP1g5/",
+      "placeholder": "RTT\nON IG"
+    },
+    {
+      "title": "Graduated into a pandemic, then hit 145K followers in 2 months (Rino Damar Jati)",
+      "date": "2027-01-01",
+      "source": "Instagram",
+      "description": "From Bukit Vista All Hands 6.0: dropping ego and compounding skills from tourism, cold-call sales, and UMKM marketing into AI.",
+      "url": "https://www.instagram.com/reel/Dhph-jpP-8v/",
+      "placeholder": "RTT\nON IG"
+    },
     {
       "title": "TRAJU Part 3: Three campus meetings, one Dean’s door",
       "date": "2026-12-31",
